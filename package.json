@@ -1,0 +1,62 @@
+{
+  "name": "indian-exam-photo-specs",
+  "version": "1.0.0",
+  "description": "Indian exam photo, signature, thumb, and declaration size specs (IBPS, SBI, UPSC, SSC, RRB, GATE, NTA) plus JPEG KB-band planner and lossless COM padding. Zero dependencies, TypeScript.",
+  "keywords": [
+    "india",
+    "exam",
+    "photo-resizer",
+    "signature-size",
+    "ibps",
+    "upsc",
+    "ssc",
+    "rrb",
+    "gate",
+    "jpeg-padding"
+  ],
+  "homepage": "https://theomnikit.com/files/exam-photo-signature-resizer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theomnikit/indian-exam-photo-specs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/theomnikit/indian-exam-photo-specs/issues"
+  },
+  "author": "theomnikit",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "5.6",
+    "vitest": "^4.1.12"
+  }
+}
